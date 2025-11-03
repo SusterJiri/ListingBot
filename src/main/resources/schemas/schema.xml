@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sbe:messageSchema xmlns:sbe="http://fixprotocol.io/2016/sbe" package="org.vonlex" id="1" version="1">
+    <types>
+        <composite name="messageHeader" description="Message identifiers and length of message root.">
+            <type name="blockLength" primitiveType="uint16"/>
+            <type name="templateId" primitiveType="uint16"/>
+            <type name="schemaId" primitiveType="uint16"/>
+            <type name="version" primitiveType="uint16"/>
+        </composite>
+        <composite name="groupSizeEncoding" description="Repeating group dimensions.">
+            <type name="blockLength" primitiveType="uint16"/>
+            <type name="numInGroup" primitiveType="uint16"/>
+        </composite>
+        <composite name="varStringEncoding" description="Variable length UTF-8 String.">
+            <type name="length" primitiveType="uint32" maxValue="1073741824"/>
+            <type name="varData" primitiveType="uint8" length="0" characterEncoding="UTF-8"/>
+        </composite>
+        <composite name="varAsciiEncoding" description="Variable length ASCII String.">
+            <type name="length" primitiveType="uint32" maxValue="1073741824"/>
+            <type name="varData" primitiveType="uint8" length="0" characterEncoding="ASCII"/>
+        </composite>
+        <composite name="varDataEncoding" description="Variable length binary blob.">
+            <type name="length" primitiveType="uint32" maxValue="1073741824"/>
+            <type name="varData" primitiveType="uint8" length="0"/>
+        </composite>
+        <composite name="Decimal" >
+            <type name="mantissa" primitiveType="int64" />
+            <type name="exponent" primitiveType="int8" />
+        </composite>
+    </types>
+    <sbe:message name="MarketData" id="1">
+        <field name="timestamp" id="1" type="uint64"/>
+        <field name="bidPrice" id="2" type="Decimal"/>
+        <field name="askPrice" id="3" type="Decimal"/>
+        <field name="bidSize" id="4" type="uint32"/>
+        <field name="askSize" id="5" type="uint32"/>
+        <data name="symbol" id="6" type="varStringEncoding"/>
+    </sbe:message>
+</sbe:messageSchema>
